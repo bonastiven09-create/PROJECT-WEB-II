@@ -1,0 +1,485 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+.container {
+    width: min(1400px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+/* ---------- Topbar & layout ---------- */
+
+header.topbar {
+    background: linear-gradient(135deg, #1d4ed8, #111827);
+    color: #fff;
+    padding: 18px 0;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.25);
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-badge {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.layout {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 72px);
+}
+
+.sidebar {
+    flex: 0 0 230px;
+    width: 230px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 24px 16px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: 0.2s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: rgba(59, 130, 246, 0.22);
+}
+
+/* min-width: 0 membuat tabel lebar bisa scroll di dalam .table-wrap
+   dan tidak lagi mendorong halaman keluar layar. */
+.content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 28px 24px 40px;
+}
+
+/* ---------- Kartu & panel ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 0 0 12px;
+    color: #6b7280;
+    font-size: 0.92rem;
+}
+
+.card .big {
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    margin-bottom: 24px;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* ---------- Form ---------- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.form-section {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.form-section:first-child {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #3b82f6;
+}
+
+/* Tombol: lebar mengikuti isi (sebelumnya 100% sehingga melar di tabel). */
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 96px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    background: #1d4ed8;
+}
+
+button.block {
+    width: 100%;
+}
+
+button.secondary,
+.btn.secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+button.secondary:hover,
+.btn.secondary:hover {
+    background: #d1d5db;
+}
+
+button.danger,
+.btn.danger {
+    background: #dc2626;
+}
+
+button.danger:hover,
+.btn.danger:hover {
+    background: #b91c1c;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Tombol di dalam tabel dibuat lebih kecil */
+td button,
+td .btn {
+    min-width: 0;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* ---------- Tabel ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.92rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+th {
+    background: #f8fafc;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* Kolom angka/uang: rata kanan, tidak boleh turun baris */
+th.num,
+td.num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+td.nowrap,
+th.nowrap {
+    white-space: nowrap;
+}
+
+/* Kolom aksi: selebar isinya saja */
+th.col-aksi,
+td.col-aksi {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Kolom nama boleh turun baris tapi diberi lebar minimal */
+td.col-nama {
+    min-width: 150px;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
+tfoot th,
+tfoot td {
+    background: #f8fafc;
+    font-weight: bold;
+    border-top: 2px solid #cbd5e1;
+}
+
+/* Tabel info "label : isi" (slip gaji) */
+table.kv th {
+    width: 140px;
+    background: #f8fafc;
+}
+
+table.kv td {
+    min-width: 160px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
+}
+
+/* ---------- Badge & alert ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge.good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.bad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ---------- Login ---------- */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.login-box {
+    width: min(430px, calc(100% - 32px));
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+    padding: 28px;
+}
+
+.login-box h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.login-box p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #4b5563;
+}
+
+/* ---------- Utilitas ---------- */
+
+.inline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.text-right { text-align: right; }
+.mt-1 { margin-top: 12px; }
+.mt-2 { margin-top: 20px; }
+.mb-1 { margin-bottom: 12px; }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex: none;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .sidebar nav a {
+        margin-bottom: 0;
+        padding: 8px 12px;
+    }
+
+    .content {
+        padding: 20px 12px 32px;
+    }
+}
+
+/* ---------- Cetak (laporan & slip) ---------- */
+
+@media print {
+    header.topbar,
+    .sidebar,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .layout {
+        display: block;
+        min-height: 0;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    .panel,
+    .card {
+        box-shadow: none;
+        border: 1px solid #e5e7eb;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+}
